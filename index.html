@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOLOB YOLIA | Tecnología Clínica Autónoma — KOLOB INC.</title>
+  <style>
+    :root {
+      --grafito: #0F172A;
+      --azul: #0284C7;
+      --esmeralda: #198754;
+      --ambar: #D97706;
+      --fondo: #F8FAFC;
+      --texto: #1E293B;
+      --borde: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); line-height: 1.5; }
+    header {
+      background: var(--grafito); color: #fff; padding: 2.5rem 1.25rem; text-align: center;
+      border-bottom: 4px solid var(--azul);
+    }
+    header .badge {
+      display: inline-block; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
+      background: rgba(2,132,199,0.2); color: #7DD3FC; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { max-width: 680px; margin: 0 auto; color: #CBD5E1; font-size: 1rem; }
+    .container { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .tab-btn {
+      padding: 1rem; border: 2px solid var(--borde); background: #fff; border-radius: 10px;
+      cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--grafito); transition: 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--azul); }
+    .tab-btn.active-med { background: var(--azul); color: #fff; border-color: var(--azul); }
+    .tab-btn.active-vet { background: var(--esmeralda); color: #fff; border-color: var(--esmeralda); }
+    .tab-btn.active-soc { background: var(--grafito); color: #fff; border-color: var(--ambar); }
+    .panel { display: none; background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(15,23,42,0.05); }
+    .panel.active { display: block; }
+    .panel h2 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--grafito); }
+    .subtitle { color: #475569; margin-bottom: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .card { background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 1rem; }
+    .card h3 { font-size: 1rem; margin-bottom: 0.4rem; color: var(--grafito); }
+    .card ul { padding-left: 1.1rem; font-size: 0.92rem; color: #334155; }
+    .card li { margin-bottom: 0.3rem; }
+    .precios {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin: 1.25rem 0;
+    }
+    .precio-box { border: 1px solid var(--borde); border-radius: 8px; padding: 1rem; text-align: center; }
+    .precio-box strong { display: block; font-size: 1.35rem; color: var(--esmeralda); margin: 0.25rem 0; }
+    .precio-box span { font-size: 0.82rem; color: #64748B; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .btn {
+      display: inline-block; padding: 0.85rem 1.25rem; border-radius: 8px; text-decoration: none;
+      font-weight: 700; font-size: 0.95rem; text-align: center;
+    }
+    .btn-wa { background: var(--esmeralda); color: #fff; }
+    .btn-pdf { background: var(--grafito); color: #fff; }
+    .btn-sec { background: #E2E8F0; color: var(--grafito); }
+    footer {
+      text-align: center; padding: 2rem 1rem; color: #64748B; font-size: 0.88rem; margin-top: 2rem;
+      border-top: 1px solid var(--borde);
+    }
+    footer strong { color: var(--grafito); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">KOLOB INC. | Tecnología Clínica Autónoma — México</div>
+  <h1>KOLOB YOLIA V1.0</h1>
+  <p>Software clínico 100% local, sin internet obligatorio y de pago único perpetuo. Selecciona tu perfil para ver la información exacta:</p>
+</header>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab-btn active-med" onclick="openTab('med', this)">🩺 Soy Médico / Clínica (MED)</button>
+    <button class="tab-btn" onclick="openTab('vet', this)">🐾 Soy Veterinaria / Estética (VET)</button>
+    <button class="tab-btn" onclick="openTab('soc', this)">🤝 Quiero ser Socio / Distribuidor</button>
+  </div>
+
+  <!-- PUERTA 1: MED -->
+  <section id="med" class="panel active">
+    <h2>KOLOB YOLIA MED — Medicina Humana</h2>
+    <p class="subtitle">Control total para consultorios, clínicas y torres médicas. Tus expedientes y tu caja viven en tus equipos, nunca secuestrados en la nube.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Clínica y Expediente</h3>
+        <ul>
+          <li>Expediente longitudinal con notas SOAP, IMC y anatomograma humano.</li>
+          <li>Recetas institucionales en LibreOffice (.odt) con tu logotipo y cédula.</li>
+          <li>Recepción, Triage, Turnero en Smart TV, Laboratorio y PACS ligero.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Control de Fugas y Torre Médica</h3>
+        <ul>
+          <li>Farmacia por fracción exacta (ml, mg, tableta) enlazada a Caja POS.</li>
+          <li>Cortes antifraude y operación 100% offline aunque caiga el internet.</li>
+          <li>Modo Torre Médica con cuentas separadas por especialista.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="precios">
+      <div class="precio-box">Autónomo (1 PC)<strong>$5,900 MXN</strong><span>Contado SPEI · o $600/mes a 12 MSI</span></div>
+      <div class="precio-box">Clínica en Red (4 PC)<strong>$12,900 MXN</strong><span>Contado SPEI · o $1,325/mes a 12 MSI</span></div>
+      <div class="precio-box">Hospital / Torre (11 PC)<strong>$24,900 MXN</strong><span>Contado SPEI · o $2,550/mes a 12 MSI</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-wa" target="_blank" href="https://wa.me/525538593473?text=Hola%2C%20vi%20KOLOB%20YOLIA%20MED%20y%20quiero%20agendar%20mi%20Demo%20de%205%20Minutos.">Agendar Demo MED por WhatsApp</a>
+      <a class="btn btn-pdf" target="_blank" href="docs/1_Folleto_MED.pdf">Descargar Folleto MED (PDF)</a>
+      <a class="btn btn-sec" target="_blank" href="docs/3_Catalogo_Precios.pdf">Ver Catálogo de Precios</a>
+    </div>
+  </section>
+
+  <!-- PUERTA 2: VET -->
+  <section id="vet" class="panel">
+    <h2>KOLOB YOLIA VET — Veterinaria y Estética Canina</h2>
+    <p class="subtitle">Motor de grado hospitalario sin mensualidades. Elimina fugas de mililitros y separa tu estética canina del área médica.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Precisión Médica Veterinaria</h3>
+        <ul>
+          <li>Calculadora quirúrgica de dosis por peso (mg/kg a ml) y descuento exacto por frasco.</li>
+          <li>Alertas visibles de temperamento (mordedor) y guardián de toxicidad por especie.</li>
+          <li>Carnet preventivo, mapa de jaulas/caniles, PACS ligero y recetas en LibreOffice.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Estética Canina Diferenciada</h3>
+        <ul>
+          <li>Recepción separada para nunca mezclar clientes de baño con consulta.</li>
+          <li>Tablero Kanban de 4 etapas (Recepción, Baño/Corte, Secado, Listo).</li>
+          <li>Aviso rápido por WhatsApp al propietario y caja POS sin internet obligatorio.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="precios">
+      <div class="precio-box">Autónomo (1 PC)<strong>$5,900 MXN</strong><span>Contado SPEI · o $600/mes a 12 MSI</span></div>
+      <div class="precio-box">Clínica en Red (4 PC)<strong>$12,900 MXN</strong><span>Contado SPEI · o $1,325/mes a 12 MSI</span></div>
+      <div class="precio-box">Hospital VET (11 PC)<strong>$24,900 MXN</strong><span>Contado SPEI · o $2,550/mes a 12 MSI</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-wa" target="_blank" href="https://wa.me/525538593473?text=Hola%2C%20vi%20KOLOB%20YOLIA%20VET%20y%20quiero%20agendar%20mi%20Demo%20de%205%20Minutos.">Agendar Demo VET por WhatsApp</a>
+      <a class="btn btn-pdf" target="_blank" href="docs/2_Folleto_VET.pdf">Descargar Folleto VET (PDF)</a>
+      <a class="btn btn-sec" target="_blank" href="docs/3_Catalogo_Precios.pdf">Ver Catálogo de Precios</a>
+    </div>
+  </section>
+
+  <!-- PUERTA 3: SOCIOS -->
+  <section id="soc" class="panel">
+    <h2>Programa de Socios y Distribuidores KOLOB INC.</h2>
+    <p class="subtitle">Genera ingresos altos sin invertir en inventario ni cobrar en cuentas personales. Cobro centralizado y pago de comisiones en 24 a 48 horas hábiles.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Comisiones Fijas por Licencia</h3>
+        <ul>
+          <li><strong>Doctor / Referidor (15%):</strong> $885 a $3,735 MXN solo por referir.</li>
+          <li><strong>Vendedor Asociado (25%):</strong> $1,475 a $6,225 MXN por demo y cierre.</li>
+          <li><strong>Distribuidor Técnico (30% a 35%):</strong> $1,770 a $8,715 MXN + 100% de tu instalación.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Respaldo Directo de KOLOB INC.</h3>
+        <ul>
+          <li>Links de pago hasta a 12 MSI con Clip sin recortar tu comisión.</li>
+          <li>Kit comercial listo: folletos separados, catálogo y Playbook de Demo en 5 min.</li>
+          <li>Trato directo persona a persona sin intermediarios.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-wa" target="_blank" href="https://wa.me/525538593473?text=Hola%2C%20quiero%20integrarme%20al%20Programa%20de%20Socios%20y%20Distribuidores%20de%20KOLOB%20YOLIA.">Postularme por WhatsApp</a>
+      <a class="btn btn-pdf" target="_blank" href="docs/4_Dossier_Socios.pdf">Descargar Dossier de Socios (PDF)</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>KOLOB INC. | Tecnología Clínica Autónoma — México</strong><br />
+  Atención Directa y WhatsApp: <strong>55 3859 3473</strong> · Teléfono Fijo: <strong>55 9349 0525</strong>
+</footer>
+
+<script>
+  function openTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.className = 'tab-btn');
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active-' + id);
+  }
+</script>
+</body>
+</html>
